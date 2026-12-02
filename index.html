@@ -580,16 +580,20 @@
     <!-- ==================== مودال‌ها ==================== -->
 
     <!-- مودال تنظیمات ابری Firebase -->
+    <!-- مودال تنظیمات ابری JSONBin -->
     <div id="modal-cloud" class="fixed inset-0 bg-ocean-950/75 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
         <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4">
-            <h3 class="text-lg font-black text-ocean-950">☁️ همگام‌سازی زنده با Firebase</h3>
+            <h3 class="text-lg font-black text-ocean-950">☁️ همگام‌سازی زنده با JSONBin</h3>
             <p class="text-xs text-slate-600 leading-6">
-                لینک <b>Firebase Realtime Database</b> را وارد کنید تا هر تغییری که شما یا شادان ثبت می‌کنید همزمان برای دیگری نمایش داده شود:
+                لینک <b>Bin URL</b> و کد <b>X-Master-Key</b> را از سایت jsonbin.io وارد کنید تا تغییرات شما و شادان همزمان ذخیره شود:
             </p>
-            <input type="url" id="input-firebase-url" placeholder="https://your-project-default-rtdb.firebaseio.com" dir="ltr" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs outline-none focus:border-ocean-500">
+            <div class="space-y-2.5">
+                <input type="url" id="input-jsonbin-url" placeholder="https://api.jsonbin.io/v3/b/674d..." dir="ltr" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs outline-none focus:border-ocean-500">
+                <input type="password" id="input-jsonbin-key" placeholder="$2a$10$... (X-Master-Key)" dir="ltr" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs outline-none focus:border-ocean-500">
+            </div>
             <div class="flex gap-2">
-                <button type="button" onclick="connectFirebase()" class="flex-1 py-2.5 rounded-xl bg-ocean-600 text-white font-bold text-sm">اتصال زنده</button>
-                <button type="button" onclick="disconnectFirebase()" class="px-3 py-2.5 rounded-xl bg-rose-50 text-rose-600 font-bold text-xs">قطع اتصال</button>
+                <button type="button" onclick="connectCloud()" class="flex-1 py-2.5 rounded-xl bg-ocean-600 text-white font-bold text-sm">اتصال زنده</button>
+                <button type="button" onclick="disconnectCloud()" class="px-3 py-2.5 rounded-xl bg-rose-50 text-rose-600 font-bold text-xs">قطع اتصال</button>
                 <button type="button" onclick="closeModal('modal-cloud')" class="px-4 py-2.5 rounded-xl bg-slate-100 text-slate-600 font-bold text-sm">بستن</button>
             </div>
         </div>
@@ -766,7 +770,8 @@
 
         // ۲. داده‌های برنامه و ذخیره‌سازی محلی / ابری
         let activeUser = localStorage.getItem('dp_active_user') || 'من';
-        let firebaseUrl = localStorage.getItem('dp_firebase_url') || '';
+        let cloudUrl = localStorage.getItem('dp_jsonbin_url') || '';
+        let cloudKey = localStorage.getItem('dp_jsonbin_key') || '';
 
         const initialData = {
             plans: [
@@ -855,24 +860,40 @@
 
         let store = JSON.parse(localStorage.getItem('dp_store_v2')) || initialData;
 
-        function persistStore() {
+        async function persistStore() {
             localStorage.setItem('dp_store_v2', JSON.stringify(store));
             renderAllSections();
-            if (firebaseUrl) {
-                fetch(`${firebaseUrl.replace(/\/$/, '')}/datePlanner.json`, {
-                    method: 'PUT',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify(store)
-                }).catch(() => {});
+            if (cloudUrl && cloudKey) {
+                try {
+                    const res = await fetch(cloudUrl, {
+                        method: 'PUT',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'X-Master-Key': cloudKey
+                        },
+                        body: JSON.stringify(store)
+                    });
+                    if (!res.ok) {
+                        notify(`⚠️ خطا در ارسال به سرور (کد ${res.status})`);
+                    }
+                } catch (e) {
+                    notify('⚠️ خطای شبکه در ارسال اطلاعات به فضای ابری');
+                }
             }
         }
 
-        async function pullFromFirebase() {
-            if (!firebaseUrl) return;
+        async function pullFromCloud() {
+            if (!cloudUrl || !cloudKey) return;
             try {
-                const res = await fetch(`${firebaseUrl.replace(/\/$/, '')}/datePlanner.json`);
-                const remote = await res.json();
-                if (remote && typeof remote === 'object') {
+                const res = await fetch(cloudUrl + '/latest', {
+                    headers: {
+                        'X-Master-Key': cloudKey
+                    }
+                });
+                if (!res.ok) return;
+                const data = await res.json();
+                const remote = data.record;
+                if (remote && typeof remote === 'object' && Object.keys(remote).length > 0) {
                     store = { ...initialData, ...remote };
                     localStorage.setItem('dp_store_v2', JSON.stringify(store));
                     renderAllSections();
@@ -1669,21 +1690,29 @@
         }
 
         // ۱۰. اتصال به Firebase
-        function connectFirebase() {
-            const url = document.getElementById('input-firebase-url').value.trim();
-            if (!url) return notify('لطفاً لینک دیتابیس Firebase را وارد کنید!');
-            firebaseUrl = url;
-            localStorage.setItem('dp_firebase_url', url);
+        async function connectCloud() {
+            const url = document.getElementById('input-jsonbin-url').value.trim().replace(/\/latest$/, '');
+            const key = document.getElementById('input-jsonbin-key').value.trim();
+            if (!url || !key) return notify('لطفاً هم لینک Bin و هم Master Key را وارد کنید!');
+
+            cloudUrl = url;
+            cloudKey = key;
+            localStorage.setItem('dp_jsonbin_url', url);
+            localStorage.setItem('dp_jsonbin_key', key);
+
             document.getElementById('cloud-status-text').innerText = '🟢 متصل به فضای ابری (همگام‌سازی زنده فعال)';
-            persistStore();
+            await persistStore();
             closeModal('modal-cloud');
             notify('اتصال ابری برقرار شد 💙');
         }
 
-        function disconnectFirebase() {
-            firebaseUrl = '';
-            localStorage.removeItem('dp_firebase_url');
-            document.getElementById('input-firebase-url').value = '';
+        function disconnectCloud() {
+            cloudUrl = '';
+            cloudKey = '';
+            localStorage.removeItem('dp_jsonbin_url');
+            localStorage.removeItem('dp_jsonbin_key');
+            document.getElementById('input-jsonbin-url').value = '';
+            document.getElementById('input-jsonbin-key').value = '';
             document.getElementById('cloud-status-text').innerText = 'ذخیره محلی فعال • آماده اتصال به فضای ابری';
             closeModal('modal-cloud');
             notify('اتصال ابری قطع شد.');
@@ -1706,11 +1735,12 @@
 
         window.onload = function () {
             switchUser(activeUser);
-            if (firebaseUrl) {
-                document.getElementById('input-firebase-url').value = firebaseUrl;
+            if (cloudUrl && cloudKey) {
+                document.getElementById('input-jsonbin-url').value = cloudUrl;
+                document.getElementById('input-jsonbin-key').value = cloudKey;
                 document.getElementById('cloud-status-text').innerText = '🟢 متصل به فضای ابری (همگام‌سازی زنده فعال)';
-                pullFromFirebase();
-                setInterval(pullFromFirebase, 7000);
+                pullFromCloud();
+                setInterval(pullFromCloud, 7000);
             }
             renderAllSections();
             drawFortuneWheel();
