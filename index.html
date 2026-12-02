@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>دیت پلنر من و شادان 💙</title>
+    <title>دیت پلنر آرمین و شادان 💙</title>
     <!-- بارگذاری فونت وزیرمتن -->
     <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
     <!-- بارگذاری Tailwind CSS -->
@@ -35,7 +35,6 @@
         }
     </script>
     <style>
-        /* تنظیمات پایه و جلوگیری از هرگونه اسکرول افقی و شکستگی */
         *, *::before, *::after {
             box-sizing: border-box;
             font-family: 'Vazirmatn', system-ui, sans-serif;
@@ -52,7 +51,6 @@
             color: #1e293b;
         }
 
-        /* کارت‌های شیشه‌ای استاندارد */
         .app-card {
             background: rgba(255, 255, 255, 0.96);
             border-radius: 24px;
@@ -70,7 +68,6 @@
             border-radius: 24px;
         }
 
-        /* گرید ۷ ستونه قفل‌شده و دقیق تقویم شمسی */
         .jalali-grid-7 {
             display: grid;
             grid-template-columns: repeat(7, minmax(0, 1fr));
@@ -122,7 +119,6 @@
             border-color: #38bdf8 !important;
         }
 
-        /* اسکرول‌بار ظریف */
         ::-webkit-scrollbar {
             width: 6px;
             height: 6px;
@@ -136,7 +132,6 @@
             border-radius: 10px;
         }
 
-        /* مخفی کردن اسکرول‌بار نوار تب‌ها در موبایل */
         .no-scrollbar::-webkit-scrollbar {
             display: none;
         }
@@ -145,7 +140,6 @@
             scrollbar-width: none;
         }
 
-        /* انیمیشن پاکت نامه */
         .envelope-box {
             transition: transform 0.25s ease, box-shadow 0.25s ease;
         }
@@ -153,52 +147,91 @@
             transform: translateY(-4px);
             box-shadow: 0 14px 28px -6px rgba(2, 132, 199, 0.35);
         }
+
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-6px); }
+        }
+        .animate-float {
+            animation: floatSlow 3s ease-in-out infinite;
+        }
     </style>
 </head>
 <body class="pb-12">
 
-    <!-- کانتینر پیام‌های Toast (جایگزین alert) -->
-    <div id="toast-box" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 flex flex-col gap-2 w-11/12 max-w-md pointer-events-none"></div>
+    <!-- ==================== صفحه خوش‌آمدگویی و انتخاب هویت هنگام ورود ==================== -->
+    <div id="welcome-screen" class="fixed inset-0 z-50 bg-gradient-to-br from-ocean-950 via-ocean-900 to-sky-800 flex items-center justify-center p-4">
+        <div class="bg-white/95 backdrop-blur-md rounded-3xl max-w-md w-full p-7 sm:p-8 shadow-2xl border border-sky-200 text-center space-y-6">
+            <div class="w-20 h-20 mx-auto rounded-3xl bg-gradient-to-tr from-sky-400 to-blue-600 flex items-center justify-center text-4xl shadow-xl animate-float">
+                💙
+            </div>
+            
+            <div class="space-y-2">
+                <h2 class="text-2xl font-black text-ocean-950">سلام! کی اومده؟ ✨</h2>
+                <p class="text-xs sm:text-sm text-slate-500 leading-6">
+                   راستشو بگو تا سایت و پیاما برات قشنگ تر بشن
+                </p>
+            </div>
 
-    <!-- کانتینر اصلی صفحه با عرض محدود و استاندارد -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-2">
+                <button type="button" onclick="enterAsUser('آرمین')" class="group p-5 rounded-2xl border-2 border-ocean-200 bg-ocean-50/70 hover:bg-ocean-600 hover:border-ocean-600 transition-all duration-200 flex flex-col items-center gap-2 shadow-sm hover:shadow-lg">
+                    <span class="text-4xl group-hover:scale-110 transition-transform">🤵‍♂️</span>
+                    <span class="text-base font-black text-ocean-950 group-hover:text-white">آرمینم</span>
+                    <span class="text-[11px] text-ocean-600 group-hover:text-sky-100 font-bold">زووود باش سریع برو قربون صدقه شادان برو</span>
+                </button>
+
+                <button type="button" onclick="enterAsUser('شادان')" class="group p-5 rounded-2xl border-2 border-sky-200 bg-sky-50/70 hover:bg-sky-500 hover:border-sky-500 transition-all duration-200 flex flex-col items-center gap-2 shadow-sm hover:shadow-lg">
+                    <span class="text-4xl group-hover:scale-110 transition-transform">👸🏻</span>
+                    <span class="text-base font-black text-ocean-950 group-hover:text-white">شادانم</span>
+                    <span class="text-[11px] text-sky-600 group-hover:text-sky-100 font-bold">بفرمایید داخل خوشگل خانوم</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- کانتینر پیام‌های Toast -->
+    <div id="toast-box" class="fixed top-4 left-1/2 -translate-x-1/2 z-40 flex flex-col gap-2 w-11/12 max-w-md pointer-events-none"></div>
+
+    <!-- کانتینر اصلی صفحه -->
     <div class="w-full max-w-6xl mx-auto px-3 sm:px-6 pt-4 sm:pt-6 space-y-5">
 
         <!-- ==================== ۱. هدر بالا و انتخاب کاربر ==================== -->
         <header class="header-glass p-4 sm:p-6 text-white shadow-xl">
             <div class="flex flex-col md:flex-row items-center justify-between gap-4">
-                <!-- عنوان سایت -->
-                <div class="flex items-center gap-3 text-center md:text-right">
-                    <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-sky-400 to-blue-600 flex items-center justify-center text-2xl shadow-lg shrink-0">
+                <!-- عنوان سایت و خوش‌آمدگویی اختصاصی -->
+                <div class="flex items-center gap-3.5 text-center md:text-right">
+                    <div id="header-avatar" class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-sky-400 to-blue-600 flex items-center justify-center text-2xl shadow-lg shrink-0">
                         💙
                     </div>
                     <div>
-                        <h1 class="text-xl sm:text-2xl font-black text-sky-50">دیت پلنر من و شادان</h1>
-                        <p id="cloud-status-text" class="text-xs text-sky-200/90 mt-0.5">ذخیره محلی فعال • آماده اتصال به فضای ابری</p>
+                        <h1 id="main-site-title" class="text-xl sm:text-2xl font-black text-sky-50">دیت پلنر آرمین و شادان</h1>
+                        <p id="personal-greeting" class="text-xs sm:text-sm text-sky-200 font-bold mt-0.5">خوش اومدی 💙</p>
+                        <p id="cloud-status-text" class="text-[11px] text-sky-300/80 mt-0.5">ذخیره محلی فعال • آماده اتصال به فضای ابری</p>
                     </div>
                 </div>
 
-                <!-- دکمه‌های انتخاب کاربر و تنظیمات ابری -->
+                <!-- دکمه‌های تغییر کاربر و تنظیمات ابری -->
                 <div class="flex items-center gap-2 bg-ocean-950/70 p-1.5 rounded-2xl border border-sky-400/20 shrink-0">
-                    <button type="button" id="btn-user-me" onclick="switchUser('من')" class="px-4 py-2 rounded-xl text-sm font-bold transition-all">
-                        🤵‍♂️ من
+                    <button type="button" id="btn-user-armin" onclick="switchUser('آرمین')" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all">
+                        🤵‍♂️ پسر عاشقه
                     </button>
-                    <button type="button" id="btn-user-shadan" onclick="switchUser('شادان')" class="px-4 py-2 rounded-xl text-sm font-bold transition-all">
-                        👸🏻 شادان
+                    <button type="button" id="btn-user-shadan" onclick="switchUser('شادان')" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all">
+                        👸🏻 دختر خوشگله
                     </button>
-                    <button type="button" onclick="openModal('modal-cloud')" title="تنظیمات همگام‌سازی ابری Firebase" class="w-10 h-10 rounded-xl bg-white/10 hover:bg-white/20 text-sky-200 flex items-center justify-center text-lg transition">
+                    <button type="button" onclick="openModal('modal-cloud')" title="تنظیمات همگام‌سازی ابری JSONBin" class="w-10 h-10 rounded-xl bg-white/10 hover:bg-white/20 text-sky-200 flex items-center justify-center text-lg transition">
                         ☁️
                     </button>
                 </div>
             </div>
 
-            <!-- بخش Date Countdown (شمارش معکوس تا قرار بعدی) -->
+            <!-- بخش Date Countdown -->
             <div class="mt-5 pt-5 border-t border-sky-300/20 flex flex-col lg:flex-row items-center justify-between gap-4">
                 <div class="text-center lg:text-right">
-                    <span class="inline-block px-3 py-1 rounded-full bg-sky-500/25 text-sky-200 text-xs font-bold mb-1.5">
+                    <span id="cd-badge-text" class="inline-block px-3 py-1 rounded-full bg-sky-500/25 text-sky-200 text-xs font-bold mb-1.5">
                         ⏳ شمارش معکوس تا دیت بعدی
                     </span>
                     <h2 id="cd-plan-title" class="text-lg sm:text-xl font-black text-white">هنوز قرار آینده‌ای ثبت نشده است!</h2>
-                    <p id="cd-plan-sub" class="text-xs sm:text-sm text-sky-200/80 mt-1">یک قرار جدید از تقویم پایین تنظیم کنید 💙</p>
+                    <p id="cd-plan-sub" class="text-xs sm:text-sm text-sky-200/80 mt-1">یک دیت جدید از تقویم پایین تنظیم کن💙</p>
                 </div>
 
                 <!-- باکس اعداد شمارش معکوس -->
@@ -246,9 +279,8 @@
         <main id="tab-calendar" class="tab-panel">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
                 
-                <!-- ستون اول (۵ ستون در دسکتاپ): تقویم شمسی تعاملی -->
+                <!-- ستون اول: تقویم شمسی تعاملی -->
                 <div class="lg:col-span-5 app-card p-5 sm:p-6">
-                    <!-- هدر تقویم: نام ماه در راست، دکمه‌های جابه‌جایی و امروز در چپ -->
                     <div class="flex items-center justify-between gap-2 mb-5">
                         <h3 id="cal-title" class="text-lg sm:text-xl font-black text-slate-900">تقویم آذر ۱۴۰۵</h3>
                         <div class="flex items-center gap-1.5 shrink-0">
@@ -264,7 +296,6 @@
                         </div>
                     </div>
 
-                    <!-- ردیف نام روزهای هفته (۷ ستون منظم) -->
                     <div class="jalali-grid-7 text-center mb-2">
                         <div class="text-xs sm:text-sm font-extrabold text-slate-500 py-1">ش</div>
                         <div class="text-xs sm:text-sm font-extrabold text-slate-500 py-1">ی</div>
@@ -275,10 +306,8 @@
                         <div class="text-xs sm:text-sm font-extrabold text-rose-600 py-1">ج</div>
                     </div>
 
-                    <!-- شبکه روزهای ماه (۷ ستون قفل‌شده) -->
                     <div id="cal-days-container" class="jalali-grid-7"></div>
 
-                    <!-- فوتر تقویم: نمایش همه قرارهای ماه جاری -->
                     <div class="mt-5 pt-4 border-t border-dashed border-slate-200 flex items-center justify-between gap-2">
                         <button type="button" onclick="filterByCalMonth()" id="cal-month-events-btn" class="text-xs sm:text-sm font-extrabold text-blue-600 hover:text-blue-800 transition">
                             قرارهای ثبت‌شده این ماه
@@ -289,18 +318,16 @@
                     </div>
                 </div>
 
-                <!-- ستون دوم (۷ ستون در دسکتاپ): فرم ثبت قرار جدید + لیست قرارها -->
+                <!-- ستون دوم: فرم ثبت قرار جدید + لیست قرارها -->
                 <div class="lg:col-span-7 space-y-6">
                     
-                    <!-- فرم تنظیم قرار جدید -->
                     <div class="app-card p-5 sm:p-6">
                         <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-                            <h3 class="text-lg font-black text-ocean-950">✨ تنظیم قرار جدید</h3>
+                            <h3 id="new-plan-heading" class="text-lg font-black text-ocean-950">✨ تنظیم قرار جدید</h3>
                             <span id="selected-date-badge" class="px-3 py-1 rounded-full bg-ocean-100 text-ocean-800 text-xs font-extrabold"></span>
                         </div>
 
                         <div class="space-y-4">
-                            <!-- انتخاب نوع قرار: حضوری یا مجازی (مناسب لانگ‌دیستنس) -->
                             <div>
                                 <label class="block text-xs font-bold text-slate-600 mb-1.5">نوع قرار</label>
                                 <div class="grid grid-cols-2 gap-2.5">
@@ -337,13 +364,12 @@
                                 <textarea id="input-plan-desc" rows="2" placeholder="چه کارهایی کنیم؟ چی بپوشیم؟ جزئیات قرار..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:border-ocean-500 outline-none text-sm"></textarea>
                             </div>
 
-                            <button type="button" onclick="createPlan()" class="w-full py-3 rounded-xl bg-gradient-to-l from-ocean-600 to-sky-500 hover:from-ocean-700 hover:to-sky-600 text-white font-extrabold text-sm shadow-lg shadow-ocean-500/25 transition">
+                            <button type="button" id="btn-submit-plan" onclick="createPlan()" class="w-full py-3 rounded-xl bg-gradient-to-l from-ocean-600 to-sky-500 hover:from-ocean-700 hover:to-sky-600 text-white font-extrabold text-sm shadow-lg shadow-ocean-500/25 transition">
                                 ثبت قرار در تقویم ما 💙
                             </button>
                         </div>
                     </div>
 
-                    <!-- لیست قرارهای ثبت‌شده -->
                     <div class="app-card p-5 sm:p-6">
                         <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
                             <h3 id="plans-heading" class="text-lg font-black text-ocean-950">🗓 قرارهای ثبت‌شده ما</h3>
@@ -355,7 +381,6 @@
                             </div>
                         </div>
 
-                        <!-- فیلتر نوع قرار: همه، حضوری، مجازی -->
                         <div class="flex items-center gap-1.5 mb-4 pb-3 border-b border-slate-100 overflow-x-auto no-scrollbar">
                             <button type="button" id="filter-mode-all" onclick="setModeFilter('all')" class="px-3 py-1.5 rounded-xl text-xs font-extrabold bg-ocean-600 text-white transition shrink-0">
                                 همه قرارها
@@ -379,20 +404,16 @@
         <section id="tab-notes" class="tab-panel hidden space-y-6">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
                 
-                <!-- ستون راست (۵ ستون): حال امروزت چطور بود؟ + چک‌لیست کارها -->
                 <div class="lg:col-span-5 space-y-6">
                     
-                    <!-- How Was Your Day? -->
                     <div class="app-card p-5 sm:p-6">
-                        <h3 class="text-lg font-black text-ocean-950 mb-1">🌤 حال امروزت چطور بود؟</h3>
-                        <p class="text-xs text-slate-500 mb-4">حس و حالت رو ثبت کن تا دیگری ببینه</p>
+                        <h3 id="mood-card-title" class="text-lg font-black text-ocean-950 mb-1">🌤 حال امروزت چطور بود؟</h3>
+                        <p id="mood-card-sub" class="text-xs text-slate-500 mb-4">حس و حالت رو ثبت کن تا دیگری ببینه</p>
 
-                        <!-- نمایش وضعیت فعلی من و شادان -->
                         <div id="moods-display" class="space-y-2.5 mb-4"></div>
 
-                        <!-- فرم ثبت مود -->
                         <div class="bg-ocean-50 p-4 rounded-2xl border border-ocean-200 space-y-3">
-                            <div class="text-xs font-extrabold text-ocean-900">انتخاب حالت الان (<span class="active-user-text text-ocean-600">من</span>):</div>
+                            <div class="text-xs font-extrabold text-ocean-900">انتخاب حالت الان (<span class="active-user-text text-ocean-600">آرمین</span>):</div>
                             <div class="grid grid-cols-5 gap-2">
                                 <button type="button" onclick="pickMood('🤩 عالی و ذوق‌زده')" class="mood-btn p-2 rounded-xl bg-white border border-ocean-200 text-xl hover:bg-ocean-100 transition" title="عالی">🤩</button>
                                 <button type="button" onclick="pickMood('😊 خوشحال و آروم')" class="mood-btn p-2 rounded-xl bg-white border border-ocean-200 text-xl hover:bg-ocean-100 transition" title="خوشحال">😊</button>
@@ -402,13 +423,12 @@
                             </div>
                             <input type="hidden" id="selected-mood-input" value="🥰 دلتنگ تو">
                             <input type="text" id="input-mood-note" placeholder="یه جمله کوتاه درباره امروزت..." class="w-full px-3 py-2 rounded-xl border border-ocean-200 bg-white text-sm outline-none focus:border-ocean-500">
-                            <button type="button" onclick="submitMood()" class="w-full py-2.5 rounded-xl bg-ocean-600 hover:bg-ocean-700 text-white font-bold text-sm transition">
+                            <button type="button" id="btn-submit-mood" onclick="submitMood()" class="w-full py-2.5 rounded-xl bg-ocean-600 hover:bg-ocean-700 text-white font-bold text-sm transition">
                                 ثبت حال امروز 💙
                             </button>
                         </div>
                     </div>
 
-                    <!-- To-do List -->
                     <div class="app-card p-5 sm:p-6">
                         <h3 class="text-lg font-black text-ocean-950 mb-1">✅ چک‌لیست کارهای قبل از دیت</h3>
                         <p class="text-xs text-slate-500 mb-4">کارهایی که باید قبل از قرار انجام بدیم</p>
@@ -424,12 +444,11 @@
 
                 </div>
 
-                <!-- ستون چپ (۷ ستون): Shared Notes (چت و یادداشت‌های مشترک) -->
                 <div class="lg:col-span-7 app-card p-5 sm:p-6 flex flex-col h-[560px]">
                     <div class="flex items-center justify-between pb-3 mb-3 border-b border-slate-200">
                         <div>
                             <h3 class="text-lg font-black text-ocean-950">💬 یادداشت‌های مشترک ما (Shared Notes)</h3>
-                            <p class="text-xs text-slate-500">پیام‌های لحظه‌ای بین من و شادان</p>
+                            <p id="chat-sub-text" class="text-xs text-slate-500">پیام‌های لحظه‌ای بین من و تو</p>
                         </div>
                         <button type="button" onclick="clearAllNotes()" class="text-xs text-slate-400 hover:text-rose-500 font-bold transition">
                             پاک کردن پیام‌ها
@@ -439,7 +458,7 @@
                     <div id="notes-feed" class="flex-1 overflow-y-auto space-y-3 p-2"></div>
 
                     <div class="pt-3 mt-3 border-t border-slate-200 flex gap-2">
-                        <input type="text" id="input-chat-note" placeholder="پیامت رو برای عشقت بنویس..." onkeypress="if(event.key==='Enter') sendNote()" class="flex-1 px-4 py-3 rounded-2xl border border-slate-200 bg-slate-50 focus:border-ocean-500 outline-none text-sm">
+                        <input type="text" id="input-chat-note" placeholder="پیامت رو بنویس..." onkeypress="if(event.key==='Enter') sendNote()" class="flex-1 px-4 py-3 rounded-2xl border border-slate-200 bg-slate-50 focus:border-ocean-500 outline-none text-sm">
                         <button type="button" onclick="sendNote()" class="px-5 py-3 rounded-2xl bg-gradient-to-l from-ocean-600 to-sky-500 text-white font-extrabold text-sm hover:opacity-95 transition shrink-0">
                             ارسال 💙
                         </button>
@@ -453,7 +472,6 @@
         <section id="tab-ideas" class="tab-panel hidden space-y-6">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
                 
-                <!-- گردونه شانس (Surprise Me!) -->
                 <div class="lg:col-span-5 app-card p-6 text-center">
                     <span class="inline-block px-3 py-1 rounded-full bg-sky-100 text-ocean-700 text-xs font-extrabold mb-2">🎡 Surprise Me!</span>
                     <h3 class="text-xl font-black text-ocean-950 mb-1">گردونه شانس انتخاب دیت</h3>
@@ -473,10 +491,8 @@
                     </button>
                 </div>
 
-                <!-- بانک ایده‌ها (Our Ideas) و لیست آرزوها (Bucket List) -->
                 <div class="lg:col-span-7 space-y-6">
                     
-                    <!-- Our Ideas -->
                     <div class="app-card p-5 sm:p-6">
                         <h3 class="text-lg font-black text-ocean-950 mb-1">💡 بانک ایده‌های دیت ما (Our Ideas)</h3>
                         <p class="text-xs text-slate-500 mb-4">ایده‌هایی که اضافه می‌کنی مستقیماً وارد گردونه شانس هم می‌شن</p>
@@ -490,15 +506,13 @@
                         <div id="ideas-container" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 max-h-56 overflow-y-auto"></div>
                     </div>
 
-                    <!-- Our Bucket List -->
                     <div class="app-card p-5 sm:p-6">
                         <div class="flex items-center justify-between gap-2 mb-1.5">
                             <h3 class="text-lg font-black text-ocean-950">🌟 لیست آرزوهای مشترک (Bucket List)</h3>
                             <span id="bucket-stats" class="text-xs font-extrabold text-ocean-700 bg-ocean-100 px-3 py-1 rounded-full shrink-0">۰ از ۰</span>
                         </div>
-                        <p class="text-xs text-slate-500 mb-3">کارها و سفرهایی که می‌خواهیم با هم تجربه کنیم</p>
+                        <p class="text-xs text-slate-500 mb-3">کارها و سفرهایی که میخوایم با هم تجربه کنیم</p>
 
-                        <!-- نوار پیشرفت زنده لیست آرزوها -->
                         <div class="bg-ocean-50/90 border border-ocean-200/80 rounded-2xl p-3.5 mb-4 space-y-2">
                             <div class="flex items-center justify-between text-xs font-extrabold">
                                 <span id="bucket-progress-label" class="text-ocean-900">پیشرفت تحقق آرزوها</span>
@@ -523,16 +537,15 @@
             </div>
         </section>
 
-        <!-- ==================== تب ۴: خاطرات (Our Memories) و خط زمانی (Our Timeline) ==================== -->
+        <!-- ==================== تب ۴: خاطرات و خط زمانی ==================== -->
         <section id="tab-memories" class="tab-panel hidden space-y-6">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
                 
-                <!-- گالری خاطرات (۷ ستون) -->
                 <div class="lg:col-span-7 app-card p-5 sm:p-6">
                     <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
                         <div>
                             <h3 class="text-lg font-black text-ocean-950">📸 گالری خاطرات ما (Our Memories)</h3>
-                            <p class="text-xs text-slate-500">عکس‌ها و خاطرات دیت‌های قبلی با فشرده‌سازی خودکار</p>
+                            <p class="text-xs text-slate-500">عکس‌ها و خاطرات دیت‌های قبلی</p>
                         </div>
                         <button type="button" onclick="openModal('modal-memory')" class="px-4 py-2 rounded-xl bg-ocean-600 hover:bg-ocean-700 text-white font-bold text-xs sm:text-sm transition">
                             + ثبت خاطره جدید
@@ -541,7 +554,6 @@
                     <div id="memories-container" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
                 </div>
 
-                <!-- خط زمانی عمودی (۵ ستون) -->
                 <div class="lg:col-span-5 app-card p-5 sm:p-6">
                     <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
                         <div>
@@ -563,10 +575,10 @@
             <div class="app-card p-5 sm:p-6">
                 <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
                     <div>
-                        <h3 class="text-lg sm:text-xl font-black text-ocean-950">✉️ نامه‌های بازشو (Open When Letters)</h3>
-                        <p class="text-xs text-slate-500 mt-0.5">روی هر پاکت نامه کلیک کنید تا باز شود و متن عاشقانه داخلش را بخوانید</p>
+                        <h3 id="letters-heading" class="text-lg sm:text-xl font-black text-ocean-950">✉️ نامه‌های بازشو (Open When Letters)</h3>
+                        <p id="letters-sub" class="text-xs text-slate-500 mt-0.5">روی هر پاکت نامه کلیک کنید تا باز شود و متن داخلش را بخوانید</p>
                     </div>
-                    <button type="button" onclick="openModal('modal-new-letter')" class="px-4 py-2.5 rounded-xl bg-gradient-to-l from-ocean-600 to-sky-500 text-white font-bold text-xs sm:text-sm shadow-md hover:opacity-95 transition">
+                    <button type="button" onclick="openNewLetterModal()" class="px-4 py-2.5 rounded-xl bg-gradient-to-l from-ocean-600 to-sky-500 text-white font-bold text-xs sm:text-sm shadow-md hover:opacity-95 transition">
                         ✍️ نوشتن نامه جدید
                     </button>
                 </div>
@@ -579,16 +591,15 @@
 
     <!-- ==================== مودال‌ها ==================== -->
 
-    <!-- مودال تنظیمات ابری Firebase -->
     <!-- مودال تنظیمات ابری JSONBin -->
     <div id="modal-cloud" class="fixed inset-0 bg-ocean-950/75 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
         <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4">
             <h3 class="text-lg font-black text-ocean-950">☁️ همگام‌سازی زنده با JSONBin</h3>
             <p class="text-xs text-slate-600 leading-6">
-                لینک <b>Bin URL</b> و کد <b>X-Master-Key</b> را از سایت jsonbin.io وارد کنید تا تغییرات شما و شادان همزمان ذخیره شود:
+                لینک <b>Bin URL</b> و کد <b>X-Master-Key</b> را از سایت jsonbin.io وارد کنید تا تغییرات آرمین و شادان همزمان ذخیره شود:
             </p>
             <div class="space-y-2.5">
-                <input type="url" id="input-jsonbin-url" placeholder="https://api.jsonbin.io/v3/b/674d..." dir="ltr" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs outline-none focus:border-ocean-500">
+                <input type="url" id="input-jsonbin-url" placeholder="https://api.jsonbin.io/v3/b/6b108b..." dir="ltr" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs outline-none focus:border-ocean-500">
                 <input type="password" id="input-jsonbin-key" placeholder="$2a$10$... (X-Master-Key)" dir="ltr" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs outline-none focus:border-ocean-500">
             </div>
             <div class="flex gap-2">
@@ -661,7 +672,7 @@
                 <label class="block text-xs font-bold text-slate-600 mb-1">گیرنده</label>
                 <select id="let-to" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm outline-none">
                     <option value="شادان">برای شادان 👸🏻</option>
-                    <option value="من">برای من 🤵‍♂️</option>
+                    <option value="آرمین">برای آرمین 🤵‍♂️</option>
                 </select>
             </div>
             <div>
@@ -687,7 +698,6 @@
 
     <!-- ==================== منطق جاوااسکریپت برنامه ==================== -->
     <script>
-        // ۱. توابع تبدیل تاریخ میلادی به شمسی و بالعکس
         const PERSIAN_MONTHS = [
             'فروردین', 'اردیبهشت', 'خرداد', 'تیر', 'مرداد', 'شهریور',
             'مهر', 'آبان', 'آذر', 'دی', 'بهمن', 'اسفند'
@@ -759,17 +769,16 @@
             return isLeapJalali(jy) ? 30 : 29;
         }
 
-        // وضعیت تاریخ امروز و انتخاب تقویم
         const nowObj = new Date();
         const [todayY, todayM, todayD] = g2j(nowObj.getFullYear(), nowObj.getMonth() + 1, nowObj.getDate());
         let viewY = todayY;
         let viewM = todayM;
         let selDate = { y: todayY, m: todayM, d: todayD };
-        let planFilter = { type: 'all' }; // 'all' | 'month' | 'day'
-        let modeFilter = 'all'; // 'all' | 'حضوری' | 'مجازی'
+        let planFilter = { type: 'all' };
+        let modeFilter = 'all';
 
-        // ۲. داده‌های برنامه و ذخیره‌سازی محلی / ابری
-        let activeUser = localStorage.getItem('dp_active_user') || 'من';
+        // ۲. داده‌های برنامه، هویت کاربر و ذخیره‌سازی ابری (JSONBin)
+        let activeUser = 'آرمین';
         let cloudUrl = localStorage.getItem('dp_jsonbin_url') || '';
         let cloudKey = localStorage.getItem('dp_jsonbin_key') || '';
 
@@ -784,9 +793,9 @@
                     d: Math.min(28, todayD + 2),
                     time: '18:30',
                     timestamp: Date.now() + 86400000 * 2,
-                    location: 'کافه روف‌تاپ آبی، خیابان فرشته',
+                    location: 'کافه روف‌تاپ آبی',
                     desc: 'اول یه قهوه و کیک بخوریم و کلی حرف بزنیم، بعدش هم قدم بزنیم.',
-                    author: 'من'
+                    author: 'آرمین'
                 },
                 {
                     id: 'p2',
@@ -803,16 +812,16 @@
                 }
             ],
             notes: [
-                { id: 'n1', sender: 'من', text: 'سلام شادانم! اینجا قرارهامون رو با هم برنامه‌ریزی می‌کنیم 💙', time: '۱۰:۰۰' },
-                { id: 'n2', sender: 'شادان', text: 'سلام عزیزم! چقدر سایت قشنگ و آبیه 🥰', time: '۱۰:۰۲' }
+                { id: 'n1', sender: 'آرمین', text: 'سلام شادانم! اینجا قرارهامون رو با هم برنامه‌ریزی می‌کنیم 💙', time: '۱۰:۰۰' },
+                { id: 'n2', sender: 'شادان', text: 'سلام آرمین! چقدر سایت قشنگ و آبیه 🥰', time: '۱۰:۰۲' }
             ],
             moods: {
-                'من': { mood: '🥰 دلتنگ تو', note: 'منتظر قرار بعدیمون هستم!', date: `${toFaDigits(todayD)} ${PERSIAN_MONTHS[todayM - 1]}` },
+                'آرمین': { mood: '🥰 دلتنگ تو', note: 'منتظر قرار بعدیمون هستم!', date: `${toFaDigits(todayD)} ${PERSIAN_MONTHS[todayM - 1]}` },
                 'شادان': { mood: '😊 خوشحال و آروم', note: 'امروز خیلی خوب بود 💙', date: `${toFaDigits(todayD)} ${PERSIAN_MONTHS[todayM - 1]}` }
             },
             todos: [
                 { id: 't1', text: 'رزرو میز کنار پنجره', done: true },
-                { id: 't2', text: 'آماده کردن پلی‌لیست آهنگ‌های ماشین', done: false }
+                { id: 't2', text: 'آماده کردن پلی‌لیست آهنگ‌های مشترک', done: false }
             ],
             ideas: [
                 'پیک‌نیک در پارک',
@@ -845,23 +854,23 @@
                     id: 'l1',
                     title: 'وقتی دلتنگم شدی باز کن 💙',
                     to: 'شادان',
-                    from: 'من',
-                    body: 'شادان قشنگم،\nهر وقت دلت برام تنگ شد این نامه رو بخون و بدون که منم دقیقاً الان به تو فکر می‌کنم. خیلی زود می‌بینمت و محکم بغلت می‌کنم!'
+                    from: 'آرمین',
+                    body: 'شادان قشنگم،\nهر وقت دلت برام تنگ شد این نامه رو بخون و بدون که آرمینت هم دقیقاً الان به تو فکر می‌کنه. خیلی زود می‌بینمت و محکم بغلت می‌کنم!'
                 },
                 {
                     id: 'l2',
                     title: 'وقتی روز سختی داشتی باز کن ☕',
                     to: 'شادان',
-                    from: 'من',
+                    from: 'آرمین',
                     body: 'خسته نباشی عزیزم! می‌دونم امروز کلی تلاش کردی. الان فقط استراحت کن و یادت باشه من همیشه پشتتم و بهت افتخار می‌کنم.'
                 }
             ]
         };
 
-        let store = JSON.parse(localStorage.getItem('dp_store_v2')) || initialData;
+        let store = JSON.parse(localStorage.getItem('dp_store_v3')) || initialData;
 
         async function persistStore() {
-            localStorage.setItem('dp_store_v2', JSON.stringify(store));
+            localStorage.setItem('dp_store_v3', JSON.stringify(store));
             renderAllSections();
             if (cloudUrl && cloudKey) {
                 try {
@@ -893,15 +902,14 @@
                 if (!res.ok) return;
                 const data = await res.json();
                 const remote = data.record;
-                if (remote && typeof remote === 'object' && Object.keys(remote).length > 0) {
+                if (remote && typeof remote === 'object' && Object.keys(remote).length > 0 && !remote.init) {
                     store = { ...initialData, ...remote };
-                    localStorage.setItem('dp_store_v2', JSON.stringify(store));
+                    localStorage.setItem('dp_store_v3', JSON.stringify(store));
                     renderAllSections();
                 }
             } catch (e) {}
         }
 
-        // ۳. ناوبری، مودال‌ها و نوتیفیکیشن
         function notify(msg) {
             const box = document.getElementById('toast-box');
             const item = document.createElement('div');
@@ -914,21 +922,65 @@
             }, 2800);
         }
 
-        function switchUser(u) {
+        // ورود از صفحه خوش‌آمدگویی اولیه
+        function enterAsUser(u) {
+            const welcomeEl = document.getElementById('welcome-screen');
+            welcomeEl.style.transition = 'opacity 0.35s ease';
+            welcomeEl.style.opacity = '0';
+            setTimeout(() => {
+                welcomeEl.classList.add('hidden');
+            }, 350);
+            switchUser(u, false);
+        }
+
+        // تغییر هویت و شخصی‌سازی تمام متن‌های سایت متناسب با آرمین یا شادان
+        function switchUser(u, showToast = true) {
             activeUser = u;
             localStorage.setItem('dp_active_user', u);
-            const btnMe = document.getElementById('btn-user-me');
-            const btnSh = document.getElementById('btn-user-shadan');
 
-            if (u === 'من') {
-                btnMe.className = 'px-4 py-2 rounded-xl text-sm font-bold transition-all bg-sky-500 text-white shadow-md';
-                btnSh.className = 'px-4 py-2 rounded-xl text-sm font-bold transition-all text-sky-200 hover:text-white';
+            const btnArmin = document.getElementById('btn-user-armin');
+            const btnShadan = document.getElementById('btn-user-shadan');
+
+            if (u === 'آرمین') {
+                btnArmin.className = 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all bg-sky-500 text-white shadow-md';
+                btnShadan.className = 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all text-sky-200 hover:text-white';
+
+                document.title = 'دیت پلنر آرمین و شادان 💙';
+                document.getElementById('header-avatar').innerText = '🤵‍♂️';
+                document.getElementById('main-site-title').innerText = 'دیت پلنر من و لپ قرمزی';
+                document.getElementById('personal-greeting').innerText = 'دختر خوشگله منتظر برنامس✨';
+                document.getElementById('cd-badge-text').innerText = '⏳ شمارش معکوس تا دیت بعدی با زندگین';
+                document.getElementById('new-plan-heading').innerText = '✨ تنظیم قرار جدید';
+                document.getElementById('btn-submit-plan').innerText = 'ثبت قرار در تقویم 💙';
+                document.getElementById('mood-card-title').innerText = '🌤 امروزم چطور بود؟';
+                document.getElementById('mood-card-sub').innerText = 'حس و حالم 💙';
+                document.getElementById('btn-submit-mood').innerText = 'ثبت حال امروزم 💙';
+                document.getElementById('input-chat-note').placeholder = 'پیامم برای قشنگی زندگیم...';
+                document.getElementById('letters-heading').innerText = '✉️ نامه‌های بازشو (نامه‌هایی که من و ماه واقعی برای هم نوشتیم)';
             } else {
-                btnSh.className = 'px-4 py-2 rounded-xl text-sm font-bold transition-all bg-sky-500 text-white shadow-md';
-                btnMe.className = 'px-4 py-2 rounded-xl text-sm font-bold transition-all text-sky-200 hover:text-white';
+                btnShadan.className = 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all bg-sky-500 text-white shadow-md';
+                btnArmin.className = 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all text-sky-200 hover:text-white';
+
+                document.title = 'دیت پلنر تو و من 💙';
+                document.getElementById('header-avatar').innerText = '👸🏻';
+                document.getElementById('main-site-title').innerText = 'دیت پلنر لپ قرمزی و آرمین';
+                document.getElementById('personal-greeting').innerText = 'سلام چشم قشنگم! خوش اومدی بیا همه چیزو ثبت کنیمم 💙';
+                document.getElementById('cd-badge-text').innerText = '⏳ شمارش معکوس تا دیت بعدیت با من';
+                document.getElementById('new-plan-heading').innerText = '✨ شادان، قرار جدید رو اینجا تنظیم کن';
+                document.getElementById('btn-submit-plan').innerText = 'ثبت قرار از طرف تو، توی تقویم 💙';
+                document.getElementById('mood-card-title').innerText = '🌤 امروز مودت چطور بود قشنگم؟';
+                document.getElementById('mood-card-sub').innerText = 'مودت رو ثبت کن تا ببینمش 💙';
+                document.getElementById('btn-submit-mood').innerText = 'ثبت حال امروزت 💙';
+                document.getElementById('input-chat-note').placeholder = 'پیامت رو برای دوس پسرت بنویس...';
+                document.getElementById('letters-heading').innerText = '✉️ نامه‌های بازشو (نامه‌هایی که برات نوشتم 💙)';
             }
+
             document.querySelectorAll('.active-user-text').forEach(el => el.innerText = u);
-            notify(`کاربر فعال: ${u} 💙`);
+            renderAllSections();
+
+            if (showToast) {
+                notify(`خوش اومدی ${u} 💙`);
+            }
         }
 
         function openTab(tabName) {
@@ -954,7 +1006,13 @@
             document.getElementById(id).classList.add('hidden');
         }
 
-        // ۴. رندر و منطق تقویم شمسی ۷ ستونه
+        function openNewLetterModal() {
+            const selectEl = document.getElementById('let-to');
+            selectEl.value = activeUser === 'آرمین' ? 'شادان' : 'آرمین';
+            openModal('modal-new-letter');
+        }
+
+        // ۴. تقویم شمسی
         function renderCalendar() {
             const container = document.getElementById('cal-days-container');
             const monthName = PERSIAN_MONTHS[viewM - 1];
@@ -964,7 +1022,7 @@
             document.getElementById('cal-month-events-btn').innerText = `قرارهای ${monthName} ${yearFa}`;
 
             const [gy, gm, gd] = j2g(viewY, viewM, 1);
-            const firstWeekday = (new Date(gy, gm - 1, gd).getDay() + 1) % 7; // شنبه=0 ... جمعه=6
+            const firstWeekday = (new Date(gy, gm - 1, gd).getDay() + 1) % 7;
             const totalDays = monthDaysJalali(viewY, viewM);
 
             const prevM = viewM === 1 ? 12 : viewM - 1;
@@ -977,7 +1035,6 @@
             const dotColors = ['bg-emerald-600', 'bg-amber-500', 'bg-purple-600', 'bg-sky-600'];
             let html = '';
 
-            // روزهای انتهای ماه قبل
             for (let i = firstWeekday - 1; i >= 0; i--) {
                 const d = prevMonthDays - i;
                 html += `
@@ -988,7 +1045,6 @@
                 `;
             }
 
-            // روزهای ماه جاری
             for (let d = 1; d <= totalDays; d++) {
                 const col = (firstWeekday + d - 1) % 7;
                 const isFri = col === 6;
@@ -1018,7 +1074,6 @@
                 `;
             }
 
-            // روزهای ابتدای ماه بعد برای پر کردن ردیف آخر
             const filled = firstWeekday + totalDays;
             const trailing = (7 - (filled % 7)) % 7;
             for (let d = 1; d <= trailing; d++) {
@@ -1143,7 +1198,7 @@
             document.getElementById('input-plan-location').value = '';
             document.getElementById('input-plan-desc').value = '';
             persistStore();
-            notify(`قرار ${mode} جدید در تقویم ثبت شد 💙`);
+            notify(`قرار ${mode} جدید از طرف ${activeUser} ثبت شد 💙`);
         }
 
         function removePlan(id) {
@@ -1190,6 +1245,7 @@
                     ? 'bg-indigo-100 text-indigo-800 border border-indigo-200'
                     : 'bg-emerald-100 text-emerald-800 border border-emerald-200';
                 const modeIcon = isVirtual ? '💻' : '🤝';
+                const authorName = p.author === 'من' ? 'آرمین' : p.author;
 
                 const mapHref = p.location
                     ? (p.location.startsWith('http') ? p.location : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(p.location)}`)
@@ -1199,8 +1255,8 @@
                     <div class="p-4 rounded-2xl bg-gradient-to-l from-ocean-50 to-white border border-ocean-200 shadow-sm space-y-2">
                         <div class="flex flex-wrap items-center justify-between gap-2">
                             <div class="flex items-center gap-1.5 flex-wrap">
-                                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold ${p.author === 'شادان' ? 'bg-sky-100 text-sky-800' : 'bg-ocean-100 text-ocean-800'}">
-                                    پیشنهاد ${p.author}
+                                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold ${authorName === 'شادان' ? 'bg-sky-100 text-sky-800' : 'bg-ocean-100 text-ocean-800'}">
+                                    پیشنهاد ${authorName}
                                 </span>
                                 <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold ${modeBadgeCls}">
                                     ${modeIcon} قرار ${planMode}
@@ -1276,11 +1332,12 @@
                 return;
             }
             feed.innerHTML = store.notes.map(n => {
-                const isMe = n.sender === 'من';
+                const senderName = n.sender === 'من' ? 'آرمین' : n.sender;
+                const isMine = senderName === activeUser;
                 return `
-                    <div class="flex flex-col ${isMe ? 'items-start' : 'items-end'}">
-                        <div class="max-w-[82%] px-4 py-2.5 rounded-2xl text-xs sm:text-sm leading-6 shadow-sm ${isMe ? 'bg-ocean-600 text-white rounded-br-none' : 'bg-sky-100 text-ocean-950 rounded-bl-none'}">
-                            <div class="text-[10px] opacity-80 font-bold mb-0.5">${n.sender} • ${n.time}</div>
+                    <div class="flex flex-col ${isMine ? 'items-start' : 'items-end'}">
+                        <div class="max-w-[82%] px-4 py-2.5 rounded-2xl text-xs sm:text-sm leading-6 shadow-sm ${isMine ? 'bg-ocean-600 text-white rounded-br-none' : 'bg-sky-100 text-ocean-950 rounded-bl-none'}">
+                            <div class="text-[10px] opacity-80 font-bold mb-0.5">${senderName} • ${n.time}</div>
                             <div>${n.text}</div>
                         </div>
                     </div>
@@ -1314,11 +1371,11 @@
         function renderMoodsDisplay() {
             const box = document.getElementById('moods-display');
             const list = [
-                { name: 'من', emoji: '🤵‍♂️' },
+                { name: 'آرمین', emoji: '🤵‍♂️' },
                 { name: 'شادان', emoji: '👸🏻' }
             ];
             box.innerHTML = list.map(u => {
-                const item = store.moods[u.name] || { mood: '😊 خوب', note: '-', date: '-' };
+                const item = store.moods[u.name] || (u.name === 'آرمین' ? store.moods['من'] : null) || { mood: '😊 خوب', note: '-', date: '-' };
                 return `
                     <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200/80">
                         <div class="flex items-center justify-between text-xs mb-1">
@@ -1502,7 +1559,7 @@
 
             const msgEl = document.getElementById('bucket-progress-msg');
             if (totalCount === 0) {
-                msgEl.innerText = 'هنوز آرزویی ثبت نشده؛ اولین آرزوی مشترک‌تون رو اضافه کنید 🌟';
+                msgEl.innerText = 'هنوز آرزویی ثبت نشده؛ اولین آرزوی مشترک آرمین و شادان رو اضافه کنید 🌟';
             } else if (pct === 100) {
                 msgEl.innerText = '🎉 تبریک! همه‌ی آرزوهای این لیست رو با هم محقق کردید 💙';
             } else if (pct >= 50) {
@@ -1650,13 +1707,15 @@
             document.getElementById('let-body').value = '';
             closeModal('modal-new-letter');
             persistStore();
-            notify('نامه مهر و موم شد ✉️');
+            notify(`نامه از طرف ${activeUser} مهر و موم شد ✉️`);
         }
 
         function openEnvelope(id) {
             const item = store.letters.find(l => l.id === id);
             if (!item) return;
-            document.getElementById('view-let-meta').innerText = `از طرف ${item.from} برای ${item.to}`;
+            const senderName = item.from === 'من' ? 'آرمین' : item.from;
+            const recipientName = item.to === 'من' ? 'آرمین' : item.to;
+            document.getElementById('view-let-meta').innerText = `از طرف ${senderName} برای ${recipientName}`;
             document.getElementById('view-let-title').innerText = item.title;
             document.getElementById('view-let-body').innerText = item.body;
             openModal('modal-view-letter');
@@ -1670,26 +1729,29 @@
 
         function renderLettersGrid() {
             const box = document.getElementById('letters-container');
-            box.innerHTML = store.letters.map(l => `
-                <div onclick="openEnvelope('${l.id}')" class="envelope-box cursor-pointer p-5 rounded-2xl bg-gradient-to-br from-ocean-600 to-sky-500 text-white shadow-md flex flex-col justify-between">
-                    <div>
-                        <div class="flex items-center justify-between mb-3">
-                            <span class="px-2.5 py-0.5 rounded-full bg-white/20 text-[11px] font-bold">برای ${l.to}</span>
-                            <button type="button" onclick="removeLetter(event, '${l.id}')" class="text-white/70 hover:text-white text-xs">✕</button>
+            box.innerHTML = store.letters.map(l => {
+                const recipientName = l.to === 'من' ? 'آرمین' : l.to;
+                return `
+                    <div onclick="openEnvelope('${l.id}')" class="envelope-box cursor-pointer p-5 rounded-2xl bg-gradient-to-br from-ocean-600 to-sky-500 text-white shadow-md flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="px-2.5 py-0.5 rounded-full bg-white/20 text-[11px] font-bold">برای ${recipientName}</span>
+                                <button type="button" onclick="removeLetter(event, '${l.id}')" class="text-white/70 hover:text-white text-xs">✕</button>
+                            </div>
+                            <div class="flex items-start gap-2.5">
+                                <span class="text-2xl shrink-0">✉️</span>
+                                <h4 class="font-extrabold text-sm sm:text-base leading-snug">${l.title}</h4>
+                            </div>
                         </div>
-                        <div class="flex items-start gap-2.5">
-                            <span class="text-2xl shrink-0">✉️</span>
-                            <h4 class="font-extrabold text-sm sm:text-base leading-snug">${l.title}</h4>
+                        <div class="text-[11px] text-sky-100 mt-4 pt-2 border-t border-white/15">
+                            برای باز کردن پاکت کلیک کنید ←
                         </div>
                     </div>
-                    <div class="text-[11px] text-sky-100 mt-4 pt-2 border-t border-white/15">
-                        برای باز کردن پاکت کلیک کنید ←
-                    </div>
-                </div>
-            `).join('');
+                `;
+            }).join('');
         }
 
-        // ۱۰. اتصال به Firebase
+        // ۱۰. اتصال به JSONBin
         async function connectCloud() {
             const url = document.getElementById('input-jsonbin-url').value.trim().replace(/\/latest$/, '');
             const key = document.getElementById('input-jsonbin-key').value.trim();
@@ -1718,7 +1780,6 @@
             notify('اتصال ابری قطع شد.');
         }
 
-        // رندر کامل تمام بخش‌ها
         function renderAllSections() {
             renderCalendar();
             renderPlansList();
@@ -1734,7 +1795,6 @@
         }
 
         window.onload = function () {
-            switchUser(activeUser);
             if (cloudUrl && cloudKey) {
                 document.getElementById('input-jsonbin-url').value = cloudUrl;
                 document.getElementById('input-jsonbin-key').value = cloudKey;
